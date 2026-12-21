@@ -1,0 +1,41 @@
+# Agent.md: Mithaas
+
+Sample bakery website, one of the portfolio demos. React 19, TypeScript, Vite 8, three.js (no framework), lucide-react, plain CSS in `src/index.css`. No Tailwind. Chocolate theme: dark cocoa, caramel, white chocolate, dripping-chocolate edges.
+
+## Rules
+
+- **Commit and push to `origin/main` after every change**, without waiting to be asked.
+- **No co-author.** No `Co-Authored-By` line or any other co-author or tool attribution in commits.
+- Add an entry to "Progress" below with every change, and keep "Still to do" current.
+- Keep `noindex`. No real business's name, prices or photos, no invented reviews or ratings. No online payment.
+- This repository is public: no lead data, no secrets.
+- Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
+- Content width is 1450px (`.wrap` in `src/index.css`), chosen by the owner.
+
+## Commands
+
+`npm run dev` (:5193), `npm test`, `npm run check`, `npm run build`. A push to `main` deploys through `.github/workflows/pages.yml`.
+
+## Map
+
+| File | What |
+|---|---|
+| `src/site.ts` | All content: place, flavours, icing, toppings, prices, menu, bake timings, ready designs |
+| `src/logic.js` | Price, earliest date, oven status, address parsing, WhatsApp messages (tests in `test/`) |
+| `src/cake/build.ts` | The cake from code: tiers, drip, swirls, toppings, candles, name plaque, stand |
+| `src/cake/view.ts` | Renderer, build-up, drag to turn, slice; draws only while something moves |
+| `src/cake/stills.ts` | Dev only: draws the ready designs for `public/photos/cake-*.webp` |
+| `src/CakeStage.tsx` | Picture or live 3D |
+| `src/Header.tsx` | Top bar; below 900px the pages sit in a panel behind one button |
+| `src/Home.tsx`, `Designer.tsx`, `Menu.tsx`, `Pages.tsx` | Home; cake designer; menu and basket; gallery, about, contact |
+| `src/Intro.tsx` | The cake that stacks itself, once per visit; `?intro` replays it |
+
+Each page is its own HTML file (`data-page` picks what to show). Phones see rendered pictures and load three.js only after a change, "Cut a slice" or "Turn it in 3D". After changing how a cake looks or a ready design, re-draw the pictures.
+
+## Progress
+
+- 2026-12-21: first version: home, cake designer, menu, gallery, about, contact; 3D cake with slice.
+
+## Still to do
+
+- A real bakery's name, phone, address, FSSAI licence number, prices and its own photos before use.
