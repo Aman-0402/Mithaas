@@ -10,7 +10,7 @@ Sample bakery website, one of the portfolio demos. React 19, TypeScript, Vite 8,
 - Keep `noindex`. No real business's name, prices or photos, no invented reviews or ratings. No online payment.
 - This repository is public: no lead data, no secrets.
 - Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
-- Content width is 1450px (`.wrap` in `src/index.css`), chosen by the owner.
+- Content width is 1450px (`.wrap` in `src/index.css`), chosen by the owner. Phones matter most: check every change at 390px.
 
 ## Commands
 
@@ -34,6 +34,7 @@ Each page is its own HTML file (`data-page` picks what to show). Phones see rend
 
 ## Progress
 
+- 2026-12-21: beads and piped swirls drawn in batches, for fewer draw calls.
 - 2026-12-21: first version: home, cake designer, menu, gallery, about, contact; 3D cake with slice.
 
 ## Still to do

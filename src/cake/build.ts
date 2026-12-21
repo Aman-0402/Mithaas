@@ -172,6 +172,16 @@ function mesh(geometry: THREE.BufferGeometry, material: THREE.Material | THREE.M
   return m;
 }
 
+/** The same shape in many places, drawn in one go. */
+function batch(geometry: THREE.BufferGeometry, material: THREE.Material, places: THREE.Matrix4[], colours?: string[]) {
+  const copies = new THREE.InstancedMesh(geometry, material, places.length);
+  places.forEach((m, i) => copies.setMatrixAt(i, m));
+  colours?.forEach((c, i) => copies.setColorAt(i, new THREE.Color(c)));
+  copies.castShadow = true;
+  copies.receiveShadow = true;
+  return copies;
+}
+
 /** One piped swirl: twisted star rings getting smaller as they rise. */
 function swirlGeometry(size: number) {
   const rings = 14;
@@ -397,6 +407,8 @@ export function buildCake(cake: Cake, range: Range = [0, TAU]) {
   const swirl = cake.finish === "rosettes" ? swirlGeometry(0.14) : null;
   const pearl = new THREE.SphereGeometry(0.07, 14, 10);
   const pearlMat = matte(cake.finish === "drip" ? icing.drip : "#fff6ea", 0.4);
+  const swirlMat = matte("#ffffff", 0.55);
+  swirlMat.side = THREE.DoubleSide;
 
   tiers.forEach((tier, n) => {
     const { radius, height, base } = tier;
@@ -428,24 +440,23 @@ export function buildCake(cake: Cake, range: Range = [0, TAU]) {
 
     // A border round the foot of each tier, and swirls round the top.
     const border = Math.round((radius * TAU) / 0.15);
+    const beads: THREE.Matrix4[] = [];
     for (let i = 0; i < border; i++) {
       const a = (i / border) * TAU;
-      if (!within(a, range)) continue;
-      const bead = mesh(pearl, pearlMat);
-      bead.position.copy(point(f, radius, a, 1, base + 0.05));
-      group.add(bead);
+      if (within(a, range)) beads.push(new THREE.Matrix4().setPosition(point(f, radius, a, 1, base + 0.05)));
     }
+    group.add(batch(pearl, pearlMat, beads));
     if (swirl) {
       const count = Math.round((radius * TAU) / 0.33);
+      const places: THREE.Matrix4[] = [];
+      const colours: string[] = [];
       for (let i = 0; i < count; i++) {
         const a = ((i + 0.5) / count) * TAU;
         if (!within(a, range)) continue;
-        const s = mesh(swirl, matte(i % 2 ? icing.color : "#fff6ea", 0.55));
-        (s.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
-        s.position.copy(point(f, radius, a, 1 - 0.17 / radius, base + height - 0.01));
-        s.rotation.y = a * 3;
-        group.add(s);
+        places.push(new THREE.Matrix4().makeRotationY(a * 3).setPosition(point(f, radius, a, 1 - 0.17 / radius, base + height - 0.01)));
+        colours.push(i % 2 ? icing.color : "#fff6ea");
       }
+      group.add(batch(swirl, swirlMat, places, colours));
     }
 
     if (inside) {
