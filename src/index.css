@@ -205,11 +205,28 @@ form { display: grid; gap: 1rem; background: var(--white-choc); padding: 1.5rem;
 form p { margin: 0; }
 
 /* Intro: the cake stacks itself, then the chocolate screen runs down and away */
-.intro-screen { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 0.5rem; color: var(--cream); background: var(--choc); animation: intro-out 0.55s cubic-bezier(0.6, 0, 0.8, 0.4) 2.35s forwards; }
+.intro-screen { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; color: var(--cream); background: var(--choc); }
+.intro-screen[data-leaving] { animation: intro-out 0.55s cubic-bezier(0.6, 0, 0.8, 0.4) forwards; }
 .intro-screen::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 52px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='52' viewBox='0 0 240 52'%3E%3Cpath transform%3D'matrix(1 0 0 -1 0 52)' fill='%232b140c' d='M0 0H240V10C232 10 230 16 230 28C230 40 216 40 216 28C216 16 210 12 200 12S188 18 186 22C184 26 172 26 171 20C169 12 160 12 150 12S140 18 140 40C140 52 124 52 124 40C124 20 118 12 106 12S94 16 93 24C92 32 80 32 79 24C78 14 70 10 60 10S48 16 48 30C48 42 33 42 33 30C33 16 26 10 14 10S4 12 0 10Z'/%3E%3C/svg%3E") repeat-x 0 0 / 240px 52px; }
-.intro-screen svg { width: min(60vw, 300px); overflow: visible; }
-.intro-screen p { font-family: var(--display); font-size: 3rem; color: var(--caramel); margin: 0; animation: rise 0.5s ease 1.5s both; }
-.intro-screen button { position: absolute; right: 1.25rem; bottom: 1.25rem; min-height: 44px; padding: 0 1.25rem; border: 2px solid var(--cream); border-radius: 999px; background: transparent; font-weight: 700; }
+.intro-stage { display: grid; justify-items: center; }
+.intro-stage video {
+  display: block; width: min(100vw, 72svh, 720px); aspect-ratio: 1; object-fit: cover;
+  -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 100%); mask-image: radial-gradient(closest-side, #000 74%, transparent 100%);
+}
+.intro-words { display: grid; justify-items: center; min-height: 4.5rem; margin-top: -1.5rem; }
+.intro-words > * { grid-area: 1 / 1; align-self: center; margin: 0; }
+.intro-words ol { display: flex; gap: 1.4rem; padding: 0; list-style: none; font-family: var(--display); font-size: 1.25rem; transition: opacity 0.3s ease; }
+.intro-words ol[data-hidden] { opacity: 0; }
+.intro-words li { color: rgb(253 244 230 / 0.65); border-bottom: 2px solid transparent; padding-bottom: 0.2rem; transition: color 0.25s ease, border-color 0.25s ease; }
+.intro-words li[data-done] { color: rgb(253 244 230 / 0.9); }
+.intro-words li[data-on] { color: var(--caramel); border-color: var(--caramel); }
+.intro-name { font-family: var(--display); font-size: 3.2rem; line-height: 1.2; color: var(--caramel); margin: 0; }
+.intro-words .intro-name { opacity: 0; transform: translateY(12px) scale(0.92); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.5, 0.64, 1); }
+.intro-words .intro-name[data-on] { opacity: 1; transform: none; }
+.intro-drawn { display: grid; justify-items: center; gap: 0.5rem; }
+.intro-drawn svg { width: min(60vw, 300px); overflow: visible; }
+.intro-drawn p { animation: rise 0.5s ease 1.5s both; }
+.intro-screen > button { position: absolute; right: 1.25rem; bottom: 1.25rem; min-height: 44px; padding: 0 1.25rem; border: 2px solid var(--cream); border-radius: 999px; background: transparent; font-weight: 700; }
 .i-plate { fill: var(--cream); animation: rise 0.3s ease both; }
 .i-layer, .i-cream { animation: drop 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) both; }
 .i-layer { fill: #b06c3c; }

@@ -28,12 +28,16 @@ Sample bakery website, one of the portfolio demos. React 19, TypeScript, Vite 8,
 | `src/CakeStage.tsx` | Picture or live 3D |
 | `src/Header.tsx` | Top bar; below 900px the pages sit in a panel behind one button |
 | `src/Home.tsx`, `Designer.tsx`, `Menu.tsx`, `Pages.tsx` | Home; cake designer; menu and basket; gallery, about, contact |
-| `src/Intro.tsx` | The cake that stacks itself, once per visit; `?intro` replays it |
+| `src/cake/film.ts` | Dev only: the opening film (layers land, icing swept on, chocolate poured, candles lit), saved frame by frame into `public/intro.mp4` |
+| `src/Intro.tsx` | Plays the film once per visit; a drawn cake if it cannot play; `?intro` replays it |
 
 Each page is its own HTML file (`data-page` picks what to show). Phones see rendered pictures and load three.js only after a change, "Cut a slice" or "Turn it in 3D". After changing how a cake looks or a ready design, re-draw the pictures.
 
+To remake the film: in the dev server call `const f = await mountFilm(720, 2)` from `src/cake/film.ts`, save `f.frame(i / 30)` for each frame up to `LENGTH`, then encode with ffmpeg as H.264 (`-crf 26 -x264-params aq-mode=3:aq-strength=1.2 -pix_fmt yuv420p -movflags +faststart -an`, BT.709). Its last frame should match the cake on the home page.
+
 ## Progress
 
+- 2026-12-22: new opening: a film of the cake being made in 3D (replaces the flat drawing, which now only stands in).
 - 2026-12-21: beads and piped swirls drawn in batches, for fewer draw calls.
 - 2026-12-21: first version: home, cake designer, menu, gallery, about, contact; 3D cake with slice.
 

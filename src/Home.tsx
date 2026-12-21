@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CakeSlice, MessageCircle } from "lucide-react";
 import { CakeStage } from "./CakeStage";
+import { showsIntro } from "./Intro";
 import { clockText, ovenStatus, rupees, waitText, whatsappUrl } from "./logic.js";
 import { href } from "./nav";
 import { designHref, flavourOf, Mark, photo, priceOf } from "./shared";
@@ -37,7 +38,8 @@ function Hero() {
           </p>
         </div>
         <div className="hero-cake">
-          <CakeStage cake={cake} cut={cut} sway assemble />
+          {/* The opening film already builds the cake, so it does not build itself twice. */}
+          <CakeStage cake={cake} cut={cut} sway assemble={!showsIntro} />
           <div className="picker">
             <div className="chips" role="group" aria-label="Try a flavour">
               {PICKS.map((id) => (

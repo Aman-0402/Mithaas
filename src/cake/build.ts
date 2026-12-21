@@ -9,7 +9,7 @@ export type Range = [from: number, to: number];
 type Footprint = (angle: number) => number;
 
 /** Seeded, so a topping stays where it was when something else changes. */
-function seeded(seed: number) {
+export function seeded(seed: number) {
   return () => {
     seed = (seed * 16807) % 2147483647;
     return (seed - 1) / 2147483646;
@@ -22,7 +22,7 @@ const within = (angle: number, [from, to]: Range) => ((((angle - from) % TAU) + 
 /* ---------- outlines ---------- */
 
 /** Distance from the middle to the edge at each angle. Angle 90° faces the camera. */
-function footprint(shape: ShapeId): Footprint {
+export function footprint(shape: ShapeId): Footprint {
   if (shape === "round") return () => 1;
   if (shape === "square") return (a) => 0.9 * (Math.abs(Math.cos(a)) ** 9 + Math.abs(Math.sin(a)) ** 9) ** (-1 / 9);
   const bins = 360;
@@ -52,7 +52,7 @@ const point = (f: Footprint, radius: number, angle: number, scale: number, y: nu
  * The outside of a tier: up the side, round the top edge, in to the middle.
  * `bottom(angle)` sets how low the side starts, which is how the drip gets its drops.
  */
-function skin(f: Footprint, radius: number, top: number, bevel: number, range: Range, bottom: (a: number) => number, out = 0) {
+export function skin(f: Footprint, radius: number, top: number, bevel: number, range: Range, bottom: (a: number) => number, out = 0) {
   const full = range[1] - range[0] > TAU - 1e-6;
   const around = Math.max(8, Math.round(((range[1] - range[0]) / TAU) * 240));
   const columns = full ? around : around + 1;
@@ -362,6 +362,28 @@ function plaque(message: string, width: number) {
   return new THREE.Group().add(disc);
 }
 
+/**
+ * How low the glaze reaches at each angle: a row of drops of different lengths.
+ * `grown(i)` says how far drop i has run, from 0 to 1 (used by the opening film).
+ */
+export function dripEdge(radius: number, height: number, base: number, tier: number, grown: (i: number) => number = () => 1) {
+  const rnd = seeded(97 + tier);
+  const count = Math.round(radius * 13);
+  const drops = Array.from({ length: count }, (_, i) => ({
+    at: ((i + rnd() * 0.6) / count) * TAU,
+    length: 0.12 + rnd() * height * 0.52,
+    width: (0.085 + rnd() * 0.05) / radius,
+  }));
+  return (a: number) => {
+    let extra = 0;
+    drops.forEach((d, i) => {
+      const delta = Math.abs(Math.atan2(Math.sin(a - d.at), Math.cos(a - d.at))) / d.width;
+      if (delta < 1) extra = Math.max(extra, d.length * grown(i) * Math.sqrt(1 - delta ** 4));
+    });
+    return base + height - 0.14 - extra;
+  };
+}
+
 /* ---------- the cake ---------- */
 
 export type Tier = { radius: number; height: number; base: number };
@@ -416,21 +438,7 @@ export function buildCake(cake: Cake, range: Range = [0, TAU]) {
     group.add(mesh(skin(f, radius, base + height, bevel, range, () => base), icingMat));
 
     if (cake.finish === "drip") {
-      const rnd = seeded(97 + n);
-      const count = Math.round(radius * 13);
-      const drops = Array.from({ length: count }, (_, i) => ({
-        at: ((i + rnd() * 0.6) / count) * TAU,
-        length: 0.12 + rnd() * height * 0.52,
-        width: (0.085 + rnd() * 0.05) / radius,
-      }));
-      const low = (a: number) => {
-        let extra = 0;
-        for (const d of drops) {
-          const delta = Math.abs(Math.atan2(Math.sin(a - d.at), Math.cos(a - d.at))) / d.width;
-          if (delta < 1) extra = Math.max(extra, d.length * Math.sqrt(1 - delta ** 4));
-        }
-        return base + height - 0.14 - extra;
-      };
+      const low = dripEdge(radius, height, base, n);
       const glaze = gloss(icing.drip, 0.16);
       glaze.side = THREE.DoubleSide;
       const drip = mesh(skin(f, radius, base + height, bevel, range, low, 0.022), glaze);

@@ -33,7 +33,9 @@ export function CakeStage({ cake, cut, sway = false, assemble = false }: { cake:
     if (!live) return;
     let gone = false;
     import("./cake/view")
-      .then(({ startView }) => {
+      .then(async ({ startView }) => {
+        // Setting up 3D stalls a slow machine for a moment: not while the opening film is playing.
+        while (!gone && document.documentElement.classList.contains("intro")) await new Promise((r) => setTimeout(r, 100));
         if (gone || !host.current) return;
         view.current = startView(host.current, latest.current.cake, {
           sway,
