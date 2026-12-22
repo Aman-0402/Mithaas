@@ -38,6 +38,7 @@ To remake the film: in the dev server call `const f = await mountFilm(720, 2)` f
 
 ## Progress
 
+- 2026-12-22: `recover.ts` (a build plugin) adds `recover.js` to every page: if a script or stylesheet of the site 404s after a deploy (old cached HTML), the page reloads once by itself instead of staying blank.
 - 2026-12-22: menu redesigned in the chocolate theme: 30 items (8 ready cakes, breads, pastries, eclair, cheesecake, cookies, savouries, two drinks), search by dish or ingredient (`?q=`), kind chips, eggless filter, and a dialog per dish (`?d=`) with ingredients, allergens, a photo or 3D picture and "goes well with". Five new CC0 photos.
 - 2026-12-22: new opening: a film of the cake being made in 3D (replaces the flat drawing, which now only stands in).
 - 2026-12-21: beads and piped swirls drawn in batches, for fewer draw calls.
