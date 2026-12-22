@@ -133,3 +133,10 @@ export function basketText(place, basket, menu, when) {
 export const rupees = (n) => `₹${n.toLocaleString("en-IN")}`;
 
 export const whatsappUrl = (phone, text) => `https://wa.me/91${phone}?text=${encodeURIComponent(text)}`;
+
+/** Whether a piece of text holds every word typed in a search box. "walnut cream" needs both words. An empty search matches everything. */
+export function matchesAll(text, query) {
+  const words = String(query).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const hay = String(text).toLowerCase();
+  return words.every((w) => hay.includes(w));
+}

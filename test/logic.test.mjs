@@ -77,3 +77,13 @@ test("today's times need two hours' notice", () => {
   assert.deepEqual(L.slotsFor("2026-03-10", slots, now).map((s) => s.hour), [15, 18]);
   assert.equal(L.slotsFor("2026-03-11", slots, now).length, 3);
 });
+
+test("search needs every word, ignores case and punctuation, and an empty search matches all", () => {
+  const text = "Walnut brownie. Dark chocolate, walnuts, egg, butter";
+  assert.equal(L.matchesAll(text, "walnut"), true);
+  assert.equal(L.matchesAll(text, "  CHOCOLATE,  egg "), true);
+  assert.equal(L.matchesAll(text, "cream"), false);
+  assert.equal(L.matchesAll(text, "walnut cream"), false);
+  assert.equal(L.matchesAll(text, ""), true);
+  assert.equal(L.matchesAll(text, "??"), true);
+});

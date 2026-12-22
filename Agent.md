@@ -20,14 +20,15 @@ Sample bakery website, one of the portfolio demos. React 19, TypeScript, Vite 8,
 
 | File | What |
 |---|---|
-| `src/site.ts` | All content: place, flavours, icing, toppings, prices, menu, bake timings, ready designs |
+| `src/site.ts` | All content: place, flavours, icing, toppings, prices, menu items (ingredients, allergens, pairings), bake timings, ready designs |
+| `src/dishes.ts` | Menu list: the eight ready cakes (made from `IDEAS`) plus `MENU`; search by name or ingredient |
 | `src/logic.js` | Price, earliest date, oven status, address parsing, WhatsApp messages (tests in `test/`) |
 | `src/cake/build.ts` | The cake from code: tiers, drip, swirls, toppings, candles, name plaque, stand |
 | `src/cake/view.ts` | Renderer, build-up, drag to turn, slice; draws only while something moves |
 | `src/cake/stills.ts` | Dev only: draws the ready designs for `public/photos/cake-*.webp` |
 | `src/CakeStage.tsx` | Picture or live 3D |
 | `src/Header.tsx` | Top bar; below 900px the pages sit in a panel behind one button |
-| `src/Home.tsx`, `Designer.tsx`, `Menu.tsx`, `Pages.tsx` | Home; cake designer; menu and basket; gallery, about, contact |
+| `src/Home.tsx`, `Designer.tsx`, `Menu.tsx`, `Pages.tsx` | Home; cake designer; menu (search, kind chips, eggless filter, dialog per dish) and basket; gallery, about, contact |
 | `src/cake/film.ts` | Dev only: the opening film (layers land, icing swept on, chocolate poured, candles lit), saved frame by frame into `public/intro.mp4` |
 | `src/Intro.tsx` | Plays the film once per visit; a drawn cake if it cannot play; `?intro` replays it |
 
@@ -37,6 +38,7 @@ To remake the film: in the dev server call `const f = await mountFilm(720, 2)` f
 
 ## Progress
 
+- 2026-12-22: menu redesigned in the chocolate theme: 30 items (8 ready cakes, breads, pastries, eclair, cheesecake, cookies, savouries, two drinks), search by dish or ingredient (`?q=`), kind chips, eggless filter, and a dialog per dish (`?d=`) with ingredients, allergens, a photo or 3D picture and "goes well with". Five new CC0 photos.
 - 2026-12-22: new opening: a film of the cake being made in 3D (replaces the flat drawing, which now only stands in).
 - 2026-12-21: beads and piped swirls drawn in batches, for fewer draw calls.
 - 2026-12-21: first version: home, cake designer, menu, gallery, about, contact; 3D cake with slice.

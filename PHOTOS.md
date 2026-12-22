@@ -27,3 +27,10 @@ The `cake-*.webp` pictures are drawn from the site's own 3D cakes (`src/cake/sti
 | rolls.webp | CC0 | https://commons.wikimedia.org/w/index.php?curid=45733817 |
 | cream.webp | CC0 | https://www.rawpixel.com/image/5951529/free-public-domain-cc0-photo |
 | loaf.webp | CC0 | https://www.rawpixel.com/image/5910724/image-public-domain-food-branch |
+| eclair.webp | CC0 | https://commons.wikimedia.org/wiki/File:Pistachio_eclair_-_Milfey_Patisserie_2026-03-02.jpg |
+| cheesecake.webp | CC0 | https://commons.wikimedia.org/wiki/File:Passion_fruit_%26_raspberry_cheesecake_-_Jacob%27s_Bakery_%2B_Cafe_2025-10-08.jpg |
+| bananabread.webp | CC0 | https://commons.wikimedia.org/wiki/File:Banana_bread_toasted_with_butter_-_Tilt_2024-03-29.jpg |
+| coldcoffee.webp | CC0 | https://commons.wikimedia.org/wiki/File:Iced_Coffee_Cream_Latte_-_CK_Bistro_2024-06-23.jpg |
+| hotchoc.webp | CC0 | https://commons.wikimedia.org/wiki/File:Hot_Chocolate_(Unsplash).jpg |
+
+Some stand-in photos do not match their dish exactly (the pineapple pastry uses a cream pastry picture, the country loaf a sourdough). The menu says "A sample photo" next to each one.

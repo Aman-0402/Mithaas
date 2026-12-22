@@ -97,31 +97,148 @@ export const IDEAS: (Cake & { id: string; name: string; for: string })[] = [
   { id: "forest", name: "Old school black forest", for: "Office treats", weight: 1.5, shape: "round", flavour: "forest", icing: "cream", finish: "drip", toppings: ["cherry", "curls"], candles: 0, message: "Well done team", eggless: false },
 ];
 
-export type Item = { id: string; name: string; price: number; unit: string; group: GroupId; photo: string; egg?: boolean };
-export type GroupId = "bread" | "cake" | "biscuit" | "hot";
+export type GroupId = "cake" | "bread" | "sweet" | "biscuit" | "hot" | "drink";
+export type Ingredient = { name: string; note?: string };
+export type Item = {
+  id: string;
+  name: string;
+  about: string;
+  price: number;
+  unit: string;
+  group: GroupId;
+  photo: string;
+  /** Has egg in it. Everything else is eggless. */
+  egg?: boolean;
+  ingredients: Ingredient[];
+  /** Allergens, in plain words. */
+  contains: string[];
+  tag?: "Bestseller" | "New" | "Fresh at 7 am" | "Festive";
+  /** Ids of items that go with this one. */
+  pairs?: string[];
+  /** Baked in the morning, so it may sell out by the evening. */
+  morning?: boolean;
+};
 
-export const GROUPS: { id: GroupId; name: string }[] = [
-  { id: "bread", name: "Bread and buns" },
-  { id: "cake", name: "Pastries and sweet" },
-  { id: "biscuit", name: "Cookies and rusk" },
-  { id: "hot", name: "Hot savouries" },
+export const GROUPS: { id: GroupId; name: string; note: string }[] = [
+  { id: "cake", name: "Cakes by the kilo", note: "Ready designs. Open one to change it in the designer." },
+  { id: "bread", name: "Bread and buns", note: "Baked from 7 am." },
+  { id: "sweet", name: "Pastries and sweets", note: "By the piece or the slice." },
+  { id: "biscuit", name: "Cookies and rusk", note: "Sold by weight, packed fresh." },
+  { id: "hot", name: "Hot savouries", note: "Out of the oven at 4 pm." },
+  { id: "drink", name: "Hot and cold drinks", note: "To have with it." },
 ];
 
 export const MENU: Item[] = [
-  { id: "milkbread", name: "Milk bread", price: 45, unit: "400 g loaf", group: "bread", photo: "bread" },
-  { id: "brownbread", name: "Whole wheat bread", price: 55, unit: "400 g loaf", group: "bread", photo: "brown" },
-  { id: "pav", name: "Pav", price: 40, unit: "pack of 8", group: "bread", photo: "pav" },
-  { id: "croissant", name: "Butter croissant", price: 70, unit: "1 piece", group: "bread", photo: "croissant", egg: true },
-  { id: "chocpastry", name: "Chocolate pastry", price: 80, unit: "1 slice", group: "cake", photo: "chocpastry" },
-  { id: "cupcake", name: "Cupcake", price: 60, unit: "1 piece", group: "cake", photo: "cupcake", egg: true },
-  { id: "brownie", name: "Walnut brownie", price: 90, unit: "1 piece", group: "cake", photo: "brownie", egg: true },
-  { id: "donut", name: "Glazed donut", price: 70, unit: "1 piece", group: "cake", photo: "donut" },
-  { id: "cookies", name: "Choco chip cookies", price: 140, unit: "250 g", group: "biscuit", photo: "cookie", egg: true },
-  { id: "butter", name: "Butter cookies", price: 130, unit: "250 g", group: "biscuit", photo: "butter" },
-  { id: "rusk", name: "Cake rusk", price: 110, unit: "250 g", group: "biscuit", photo: "rusk", egg: true },
-  { id: "puff", name: "Veg samosa", price: 20, unit: "1 piece", group: "hot", photo: "puff" },
-  { id: "sandwich", name: "Grilled cheese sandwich", price: 90, unit: "1 plate", group: "hot", photo: "sandwich" },
-  { id: "pizza", name: "Mini pan pizza", price: 120, unit: "1 piece", group: "hot", photo: "pizza" },
+  {
+    id: "milkbread", name: "Milk bread", about: "A soft, even loaf that makes good toast and better sandwiches.", price: 45, unit: "400 g loaf", group: "bread", photo: "bread", tag: "Fresh at 7 am", morning: true,
+    ingredients: [{ name: "Wheat flour", note: "Refined, from a local mill." }, { name: "Milk", note: "Makes the crumb soft." }, { name: "Butter" }, { name: "Yeast, sugar and salt" }],
+    contains: ["wheat", "milk"], pairs: ["hotchoc"],
+  },
+  {
+    id: "brownbread", name: "Whole wheat bread", about: "Dense and nutty, with the bran left in.", price: 55, unit: "400 g loaf", group: "bread", photo: "brown", morning: true,
+    ingredients: [{ name: "Whole wheat flour", note: "Stone ground, bran included." }, { name: "Jaggery", note: "Instead of white sugar." }, { name: "Yeast, oil and salt" }],
+    contains: ["wheat"], pairs: ["hotchoc"],
+  },
+  {
+    id: "pav", name: "Pav", about: "Soft buns that come out in a single block. Tear and eat.", price: 40, unit: "pack of 8", group: "bread", photo: "pav", morning: true,
+    ingredients: [{ name: "Wheat flour" }, { name: "Milk", note: "A little, for a golden top." }, { name: "Butter, yeast, sugar and salt" }],
+    contains: ["wheat", "milk"], pairs: ["puff"],
+  },
+  {
+    id: "sourdough", name: "Country loaf", about: "A big crusty round with an open crumb and a deep, slow flavour.", price: 130, unit: "500 g loaf", group: "bread", photo: "loaf", tag: "New", morning: true,
+    ingredients: [{ name: "Wheat flour" }, { name: "Starter", note: "A wild yeast starter, fed every day." }, { name: "Water and salt", note: "Nothing else." }],
+    contains: ["wheat"], pairs: ["hotchoc"],
+  },
+  {
+    id: "croissant", name: "Butter croissant", about: "Dozens of thin layers, crisp outside and soft inside.", price: 70, unit: "1 piece", group: "bread", photo: "croissant", egg: true, tag: "Bestseller",
+    ingredients: [{ name: "Wheat flour" }, { name: "Butter", note: "Folded in layer by layer. This is why it costs more." }, { name: "Milk and sugar" }, { name: "Egg", note: "Brushed on for the shine." }],
+    contains: ["wheat", "milk", "egg"], pairs: ["hotchoc"],
+  },
+  {
+    id: "chocpastry", name: "Chocolate pastry", about: "Three layers of cocoa sponge with chocolate cream.", price: 80, unit: "1 slice", group: "sweet", photo: "chocpastry",
+    ingredients: [{ name: "Cocoa sponge", note: "Made without egg." }, { name: "Chocolate cream" }, { name: "Dark chocolate", note: "Shaved on top." }],
+    contains: ["wheat", "milk", "soy"], pairs: ["coldcoffee"],
+  },
+  {
+    id: "pineapple", name: "Pineapple pastry", about: "Vanilla sponge, fresh cream and pineapple, with a cherry on top.", price: 70, unit: "1 slice", group: "sweet", photo: "cream", tag: "Bestseller",
+    ingredients: [{ name: "Vanilla sponge", note: "Made without egg." }, { name: "Fresh cream" }, { name: "Pineapple", note: "Pieces and a little juice." }, { name: "Cherry" }],
+    contains: ["wheat", "milk"], pairs: ["coldcoffee"],
+  },
+  {
+    id: "cupcake", name: "Cupcake", about: "A vanilla cupcake with a swirl of buttercream.", price: 60, unit: "1 piece", group: "sweet", photo: "cupcake", egg: true,
+    ingredients: [{ name: "Vanilla sponge" }, { name: "Egg", note: "In the batter." }, { name: "Buttercream", note: "Butter, icing sugar and vanilla." }],
+    contains: ["wheat", "milk", "egg"], pairs: ["hotchoc"],
+  },
+  {
+    id: "muffin", name: "Chocolate chip muffin", about: "A tall muffin with a crisp top and chocolate chips all through.", price: 65, unit: "1 piece", group: "sweet", photo: "muffin", egg: true, morning: true,
+    ingredients: [{ name: "Wheat flour" }, { name: "Chocolate chips" }, { name: "Egg and milk" }, { name: "Butter and sugar" }],
+    contains: ["wheat", "milk", "egg", "soy"], pairs: ["coldcoffee", "hotchoc"],
+  },
+  {
+    id: "brownie", name: "Walnut brownie", about: "Dense, fudgy and a little chewy at the edges.", price: 90, unit: "1 piece", group: "sweet", photo: "brownie", egg: true, tag: "Bestseller",
+    ingredients: [{ name: "Dark chocolate", note: "Melted into the batter." }, { name: "Walnuts", note: "Broken into pieces." }, { name: "Egg, butter and sugar" }, { name: "Wheat flour", note: "Just a little." }],
+    contains: ["wheat", "milk", "egg", "walnut", "soy"], pairs: ["hotchoc", "coldcoffee"],
+  },
+  {
+    id: "donut", name: "Glazed donut", about: "A light yeast donut dipped in a sugar glaze and nuts.", price: 70, unit: "1 piece", group: "sweet", photo: "donut",
+    ingredients: [{ name: "Wheat flour" }, { name: "Yeast" }, { name: "Sugar glaze" }, { name: "Chopped almonds", note: "On top." }],
+    contains: ["wheat", "milk", "almond"], pairs: ["coldcoffee"],
+  },
+  {
+    id: "cookies", name: "Choco chip cookies", about: "Crisp at the edge, soft in the middle, packed with chocolate.", price: 140, unit: "250 g", group: "biscuit", photo: "cookie", egg: true, tag: "Bestseller",
+    ingredients: [{ name: "Wheat flour" }, { name: "Chocolate chips", note: "Dark and milk." }, { name: "Butter and brown sugar" }, { name: "Egg" }],
+    contains: ["wheat", "milk", "egg", "soy"], pairs: ["coldcoffee", "hotchoc"],
+  },
+  {
+    id: "butter", name: "Butter cookies", about: "Short, crumbly and very buttery. A tea-time favourite.", price: 130, unit: "250 g", group: "biscuit", photo: "butter",
+    ingredients: [{ name: "Wheat flour" }, { name: "Butter", note: "A lot of it." }, { name: "Sugar and vanilla" }],
+    contains: ["wheat", "milk"], pairs: ["hotchoc"],
+  },
+  {
+    id: "rusk", name: "Cake rusk", about: "Twice-baked slices, made for dunking in chai.", price: 110, unit: "250 g", group: "biscuit", photo: "rusk", egg: true,
+    ingredients: [{ name: "Cake slices", note: "Baked, sliced and baked again." }, { name: "Egg" }, { name: "Cardamom", note: "A little." }],
+    contains: ["wheat", "milk", "egg"], pairs: ["hotchoc"],
+  },
+  {
+    id: "puff", name: "Veg samosa", about: "A crisp pastry filled with spiced potato and peas.", price: 20, unit: "1 piece", group: "hot", photo: "puff", morning: false,
+    ingredients: [{ name: "Wheat flour pastry" }, { name: "Potato and peas" }, { name: "Cumin, coriander and chilli" }, { name: "Tamarind chutney", note: "On the side." }],
+    contains: ["wheat"], pairs: ["hotchoc"],
+  },
+  {
+    id: "sandwich", name: "Grilled cheese sandwich", about: "Two slices of milk bread, pressed hot with melted cheese.", price: 90, unit: "1 plate", group: "hot", photo: "sandwich",
+    ingredients: [{ name: "Milk bread" }, { name: "Cheese", note: "A mix of cheddar and mozzarella." }, { name: "Butter" }],
+    contains: ["wheat", "milk"], pairs: ["coldcoffee"],
+  },
+  {
+    id: "pizza", name: "Mini pan pizza", about: "A small thick pizza with tomato sauce, capsicum and cheese.", price: 120, unit: "1 piece", group: "hot", photo: "pizza",
+    ingredients: [{ name: "Pizza dough" }, { name: "Tomato sauce" }, { name: "Mozzarella" }, { name: "Capsicum and onion" }],
+    contains: ["wheat", "milk"], pairs: ["coldcoffee"],
+  },
+  {
+    id: "eclair", name: "Pistachio eclair", about: "A choux finger filled with cream and glazed with white chocolate and pistachio.", price: 110, unit: "1 piece", group: "sweet", photo: "eclair", egg: true, tag: "New",
+    ingredients: [{ name: "Choux pastry", note: "Light, hollow and crisp. Made with egg." }, { name: "Vanilla cream", note: "Piped in after it cools." }, { name: "White chocolate glaze" }, { name: "Pistachio", note: "Chopped on top." }],
+    contains: ["wheat", "milk", "egg", "pistachio"], pairs: ["hotchoc", "coldcoffee"],
+  },
+  {
+    id: "cheesecake", name: "Berry cheesecake slice", about: "A creamy baked cheesecake with a fruit top and a berry swirl.", price: 140, unit: "1 slice", group: "sweet", photo: "cheesecake", egg: true, tag: "New",
+    ingredients: [{ name: "Biscuit base", note: "Crushed biscuit and butter." }, { name: "Cream cheese", note: "Baked slowly so it stays smooth." }, { name: "Passion fruit glaze" }, { name: "Raspberry and blackberry" }],
+    contains: ["wheat", "milk", "egg"], pairs: ["coldcoffee"],
+  },
+  {
+    id: "bananabread", name: "Banana bread", about: "A moist loaf slice made with ripe bananas. Good toasted with butter.", price: 75, unit: "1 slice", group: "bread", photo: "bananabread", egg: true,
+    ingredients: [{ name: "Ripe banana", note: "The riper, the sweeter." }, { name: "Wheat flour" }, { name: "Butter and brown sugar" }, { name: "Egg" }, { name: "Walnut", note: "A few pieces on top." }],
+    contains: ["wheat", "milk", "egg", "walnut"], pairs: ["hotchoc", "coldcoffee"],
+  },
+  {
+    id: "coldcoffee", name: "Cold coffee", about: "Chilled coffee and milk over ice, with a cap of cold foam.", price: 120, unit: "1 glass", group: "drink", photo: "coldcoffee", tag: "Bestseller",
+    ingredients: [{ name: "Coffee", note: "Brewed strong, then chilled." }, { name: "Cold milk" }, { name: "Sugar syrup" }, { name: "Ice" }, { name: "Cold foam" }],
+    contains: ["milk"], pairs: ["chocpastry", "brownie"],
+  },
+  {
+    id: "hotchoc", name: "Hot chocolate", about: "Thick cocoa and hot milk with whipped cream on top.", price: 130, unit: "1 cup", group: "drink", photo: "hotchoc",
+    ingredients: [{ name: "Dark cocoa", note: "Melted into the milk, not stirred in as powder." }, { name: "Hot milk" }, { name: "Sugar" }, { name: "Whipped cream" }],
+    contains: ["milk", "soy"], pairs: ["croissant", "cookies"],
+  },
 ];
 
 /** What comes out of the oven, and when (24-hour clock, Indian time). */
