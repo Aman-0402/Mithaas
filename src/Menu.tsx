@@ -27,7 +27,7 @@ function Buy({ item, count, add, small }: { item: Dish; count: number; add: Add;
       <button type="button" aria-label={`One more ${item.name}`} onClick={() => add(item.id, 1)}><Plus size={16} aria-hidden /></button>
     </div>
   ) : (
-    <button type="button" className={small ? "btn small" : "btn main"} aria-label={`Add ${item.name}`} onClick={() => add(item.id, 1)}>
+    <button type="button" className={small ? "btn small" : "btn main"} aria-label={small ? `Add ${item.name}` : `Add to basket: ${item.name}`} onClick={() => add(item.id, 1)}>
       {small ? "Add" : <><Plus size={18} aria-hidden />Add to basket</>}
     </button>
   );
